@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#0b0f0c"/>
+  <rect x="0" y="540" width="1600" height="360" fill="#121a14" opacity="0.8"/>
+  <text x="800" y="450" text-anchor="middle" font-family="monospace" font-size="28"
+        fill="#39ff7a" opacity="0.22">CONTACT • PLACEHOLDER</text>
+  <text x="800" y="480" text-anchor="middle" font-family="monospace" font-size="14"
+        fill="#8fa894" opacity="0.45">Replace with your own desk photo or SVG</text>
+</svg>

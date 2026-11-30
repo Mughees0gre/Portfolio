@@ -1,0 +1,23 @@
+/* Portfolio-B — Windows 95. Visual design lives in ./designs/win95/win95.css.
+   This file only establishes a tiny reset + body font so the app can render
+   cleanly before the win95 stylesheet loads. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #008080;
+  color: #000;
+  font-family: Tahoma, "MS Sans Serif", Verdana, Geneva, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}

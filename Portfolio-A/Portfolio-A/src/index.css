@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --color-screen: #0b0f0c;
+  --color-panel: #121a14;
+  --color-line: #1f2e23;
+  --color-phos: #39ff7a;
+  --color-phoslight: #9cffb8;
+  --color-phosdark: #2fa85b;
+  --color-mist: #8fa894;
+  --color-muted: #78907f;
+  --color-amber: #ffb347;
+
+  --font-display: "VT323", ui-monospace, "Courier New", monospace;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0b0f0c;
+  }
+
+  body {
+    background-color: #0b0f0c;
+    color: #8fa894;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  ::selection {
+    background-color: #39ff7a;
+    color: #0b0f0c;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 1px solid #ffb347;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .bevel {
+    border: 1px solid #1f2e23;
+    box-shadow:
+      inset 1px 1px 0 rgba(156, 255, 184, 0.07),
+      inset -1px -1px 0 rgba(0, 0, 0, 0.6),
+      2px 2px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .bevel-in {
+    border: 1px solid #1f2e23;
+    box-shadow:
+      inset -1px -1px 0 rgba(156, 255, 184, 0.06),
+      inset 2px 2px 0 rgba(0, 0, 0, 0.55);
+  }
+
+  .glow {
+    text-shadow: 0 0 12px rgba(57, 255, 122, 0.35);
+  }
+
+  .glow-amber {
+    text-shadow: 0 0 12px rgba(255, 179, 71, 0.28);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tracked {
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.3) 3px,
+      rgba(0, 0, 0, 0.3) 4px
+    );
+  }
+
+  .vignette {
+    background: radial-gradient(
+      125% 105% at 50% 45%,
+      rgba(0, 0, 0, 0) 42%,
+      rgba(0, 0, 0, 0.5) 82%,
+      rgba(0, 0, 0, 0.82) 100%
+    );
+  }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.blink {
+  animation: blink 1.06s steps(1) infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateY(-14vh);
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.55;
+  }
+  92% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(112vh);
+    opacity: 0;
+  }
+}
+
+.sweep {
+  animation: sweep 8.5s linear infinite;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+  42% {
+    opacity: 0.08;
+  }
+  58% {
+    opacity: 0.035;
+  }
+}
+
+.flicker {
+  animation: flicker 4.2s ease-in-out infinite;
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #ffb347;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.glitch:hover::before {
+  opacity: 0.9;
+  animation: glitch-shift 0.34s steps(2) infinite;
+}
+
+@keyframes glitch-shift {
+  0% {
+    transform: translate(-3px, 1px);
+    clip-path: inset(0 0 58% 0);
+  }
+  50% {
+    transform: translate(3px, -1px);
+    clip-path: inset(52% 0 0 0);
+  }
+  100% {
+    transform: translate(-2px, 0);
+    clip-path: inset(26% 0 40% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .blink,
+  .sweep,
+  .flicker,
+  .glitch:hover::before {
+    animation: none !important;
+  }
+  .sweep {
+    display: none;
+  }
+}
