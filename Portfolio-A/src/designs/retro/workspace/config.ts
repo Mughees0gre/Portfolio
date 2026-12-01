@@ -105,7 +105,13 @@ export const WORKSPACE = {
       id: "projects",
       label: "Project files",
       range: [0.6, 0.8],
-      camera: { pos: [104, 62, 236], lookAt: [44, -66, 26], fov: 58 },
+      /**
+       * Framed lower and slightly wider than the desk shot so all three files
+       * sit fully above the fixed terminal bar with their labels readable,
+       * while the whole CRT face stays in frame above them. Verified at
+       * 1440×900 (file bottoms ≤ 810 px, bar starts ~840 px) and at 390×844.
+       */
+      camera: { pos: [104, 46, 252], lookAt: [46, -86, 26], fov: 56 },
     },
     {
       id: "certifications",

@@ -736,7 +736,12 @@ export function WorkspaceScene({
   useEffect(() => {
     if (!import.meta.env.DEV) return;
     const result = checkProjectLayout();
-    (window as unknown as Record<string, unknown>).__wsProjectLayout = result;
+    const w = window as unknown as Record<string, unknown>;
+    w.__wsProjectLayout = result;
+    // which branch scene 5 actually rendered, so verification can prove an
+    // empty certifications array never spawns certificate frames
+    w.__wsCertFrames = certifications.length;
+    w.__wsEducationObjects = certifications.length === 0;
     if (!result.ok) console.warn("[layout] project files fail clearance", result.checks);
   }, []);
 
