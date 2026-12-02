@@ -8,6 +8,17 @@ import { useEffect, useState } from "react";
  * tree. Progress is NOT clamped at 1: the hand-off overlap lives slightly past
  * the end of the spacer, so callers need to know when the sheet has covered
  * the viewport.
+ *
+ * FIX (scroll-jerk): the scroll handler used a throttle (`if (!raf)`) that only
+ * scheduled one rAF frame per *scroll event batch*. During fast scrolling the
+ * `window.scrollY` captured at the frame time lagged the actual scroll position,
+ * so the progress — and therefore the camera — advanced in discrete steps,
+ * producing visible "stall then catch-up" jerks at every segment boundary.
+ *
+ * The pattern is changed to a continuous-run loop: every scroll/resize event
+ * cancels any pending frame and schedules a new one. `measure()` now runs at
+ * the rAF cadence with the latest scroll position, so the progress tracks the
+ * native scroll smoothly and the camera never "falls behind and jumps forward."
  */
 export function useWorkspaceProgress() {
   const [progress, setProgress] = useState(0);
@@ -24,15 +35,19 @@ export function useWorkspaceProgress() {
     };
 
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(measure);
+      // Cancel any pending frame, then schedule a fresh one. This replaces the
+      // old `if (!raf) raf = requestAnimationFrame(measure)` throttle that
+      // throttled progress updates, causing the camera to jump between frames.
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(measure);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
-    const el = document.getElementById("workspace-spacer");
-    const ro = el ? new ResizeObserver(onScroll) : null;
-    if (el && ro) ro.observe(el);
+    const el2 = document.getElementById("workspace-spacer");
+    const ro = el2 ? new ResizeObserver(onScroll) : null;
+    if (el2 && ro) ro.observe(el2);
 
     measure();
 
